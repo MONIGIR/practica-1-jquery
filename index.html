@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de compras</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <input id="compra" type="text" placeholder="Escribe un producto">
+    <button id="anadirCompra">Añadir</button>
+    <button id="reset">Eliminar Lista</button>
+
+    <ol id="listaCompra"></ol>
+
+    <script>
+        $(document).ready(function(){
+
+            $("#anadirCompra").click(function(){
+                var nuevoTexto = $("#compra").val();
+                if(nuevoTexto.trim() === "") return;
+
+                var nuevoLi = document.createElement("li");
+                $(nuevoLi).html(nuevoTexto);
+                $("#listaCompra").append(nuevoLi);
+                $("#compra").val("");
+
+                $(nuevoLi).on({
+                    click: function(){
+                        $(this).css({
+                            "text-decoration": "line-through",
+                            "font-style": "italic"
+                        });
+                    },
+                    dblclick: function(){
+                        $(this).remove();
+                    }
+                });
+            });
+
+            $("#reset").click(function(){
+                $("#listaCompra li").remove();
+            });
+        });
+    </script>
+</body>
+</html>
